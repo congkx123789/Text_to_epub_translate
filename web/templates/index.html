@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Novel2Epub - Premium Converter</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Noto+Serif+SC:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="glass-container">
+        <header>
+            <h1>Novel2Epub</h1>
+            <p>Convert Chinese web novels to premium EPUB 3</p>
+        </header>
+
+        <main>
+            <!-- Step 1: Upload -->
+            <section id="step-upload" class="step-card active">
+                <h2>1. Upload Novel</h2>
+                <div class="drop-zone" id="drop-zone">
+                    <div class="icon">📁</div>
+                    <p>Drag & Drop your .zip or .txt file here</p>
+                    <p class="small">or</p>
+                    <button class="btn primary" onclick="document.getElementById('file-input').click()">Browse Files</button>
+                    <input type="file" id="file-input" hidden accept=".zip,.txt">
+                </div>
+                <div id="upload-status" class="status-msg hidden">Uploading and analyzing...</div>
+            </section>
+
+            <!-- Step 2: Metadata Edit -->
+            <section id="step-metadata" class="step-card hidden">
+                <h2>2. Novel Metadata</h2>
+                <div class="metadata-form">
+                    <div class="form-group">
+                        <label for="meta-title">Title</label>
+                        <input type="text" id="meta-title" class="input-glass">
+                    </div>
+                    <div class="form-group">
+                        <label for="meta-author">Author</label>
+                        <input type="text" id="meta-author" class="input-glass">
+                    </div>
+                    <div class="form-group">
+                        <label for="meta-desc">Description</label>
+                        <textarea id="meta-desc" rows="5" class="input-glass"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="meta-format">Output Format</label>
+                        <select id="meta-format" class="input-glass">
+                            <option value="epub">EPUB 3.0 (Recommended)</option>
+                            <option value="html">HTML Web Book</option>
+                            <option value="txt">Clean TXT</option>
+                        </select>
+                    </div>
+                    
+                    <div class="stats-box">
+                        <p><strong>Detected Encoding:</strong> <span id="stat-encoding"></span></p>
+                        <p><strong>Chapters Found:</strong> <span id="stat-chapters"></span></p>
+                    </div>
+
+                    <div class="actions">
+                        <button class="btn secondary" id="btn-back">Cancel</button>
+                        <button class="btn primary glow" id="btn-convert">Generate Ebook</button>
+                    </div>
+                    <div id="convert-status" class="status-msg hidden">Generating Ebook... Please wait.</div>
+                </div>
+            </section>
+
+            <!-- Step 3: Download -->
+            <section id="step-download" class="step-card hidden">
+                <h2>3. Ready!</h2>
+                <div class="success-box">
+                    <div class="icon-success">✨</div>
+                    <p>Your ebook has been generated successfully.</p>
+                    <a href="#" id="download-link" class="btn primary large glow">Download File</a>
+                    <button class="btn text-btn" onclick="location.reload()">Convert Another</button>
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
